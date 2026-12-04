@@ -17,6 +17,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -141,7 +142,7 @@ public class AuthService {
         return user.getUserDTO();
     }
 
-    @Transactional
+    @Async
     public HistoryDTO addHistory(Course course) {
         User user = getUser();
         if (course == null)
